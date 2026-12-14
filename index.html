@@ -1,1 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCAPE | Semiconductors, Characterization, Analysis, Processing &amp; Engineering Hub</title>
+  <meta name="description" content="SCAPE Technology Hub at Universidade de Aveiro (i3N) — Semiconductors, Characterization, Analysis, Processing and Engineering in Centro Region, Portugal." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            scape: {
+              green: '#079A5A',
+              teal: '#099FA2',
+              indigo: '#4757A2',
+              yellow: '#D9DB26',
+              orange: '#F48A17',
+              purple: '#9F66A9',
+              magenta: '#C81E81',
+              red: '#E02424',
+              dark: '#0B1324',
+              slate: '#131F38',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(71, 87, 162, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .gradient-bar {
+      background: linear-gradient(90deg, #079A5A 0%, #099FA2 16%, #4757A2 32%, #D9DB26 48%, #F48A17 64%, #9F66A9 78%, #C81E81 90%, #E02424 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-scape-teal selection:text-white">
+
+  <!-- Top Spectrum Accent Bar -->
+  <div class="h-1.5 w-full gradient-bar fixed top-0 left-0 z-50"></div>
+
+  <!-- Main Header & Navigation -->
+  <header class="glass-nav border-b border-slate-200/80 fixed top-1.5 left-0 right-0 z-40 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo (SVG recreation of SCAPE geometric logo) -->
+        <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
+          <svg class="h-12 w-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 265 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SCAPE Logo">
+            <!-- Top Row Triangles -->
+            <polygon points="36,8 17,40 55,40" fill="#079A5A" />
+            <polygon points="38,8 76,8 57,40" fill="#099FA2" />
+            <polygon points="78,8 59,40 97,40" fill="#4757A2" />
+            <!-- Middle Row Triangles -->
+            <polygon points="17,42 55,42 36,74" fill="#D9DB26" />
+            <polygon points="57,42 38,74 76,74" fill="#F48A17" />
+            <!-- Bottom Row Triangles -->
+            <polygon points="0,76 36,76 18,107" fill="#9F66A9" />
+            <polygon points="38,76 20,107 56,107" fill="#C81E81" />
+            <polygon points="40,76 76,76 58,107" fill="#E02424" />
+            <!-- SCAPE Wordmark -->
+            <text x="90" y="106" fill="#18181B" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="44" letter-spacing="2.5">SCAPE</text>
+          </svg>
+        </a>
+
+        <!-- Desktop Navigation (6 Core Pillars) -->
+        <nav class="hidden lg:flex items-center space-x-1" aria-label="Main Navigation">
+          <a href="#about" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-scape-teal hover:bg-slate-100/80 transition">About</a>
+          <a href="#services" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-scape-teal hover:bg-slate-100/80 transition">Services</a>
+          <a href="#organization" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-scape-teal hover:bg-slate-100/80 transition">Organization</a>
+          <a href="#research" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-scape-teal hover:bg-slate-100/80 transition">Research</a>
+          <a href="#infrastructures" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-scape-teal hover:bg-slate-100/80 transition">Infrastructures</a>
+          <a href="#network" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-scape-teal hover:bg-slate-100/80 transition">Network</a>
+        </nav>
+
+        <!-- Action CTA & Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-scape-dark text-white text-sm font-semibold hover:bg-scape-indigo transition shadow-sm">
+            <span>Collaborate</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100">About</a>
+      <a href="#services" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100">Services</a>
+      <a href="#organization" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100">Organization</a>
+      <a href="#research" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100">Research</a>
+      <a href="#infrastructures" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100">Infrastructures</a>
+      <a href="#network" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100">Network</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-link block text-center w-full px-4 py-2.5 rounded-xl bg-scape-dark text-white font-semibold">Partner With SCAPE</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Top Hero Banner + Quick Navigation Hub -->
+  <section id="top" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 bg-scape-dark text-white overflow-hidden">
+    <!-- Subtle Geometric Glows matching SCAPE Palette -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-scape-teal/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 bg-scape-indigo/25 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 left-1/3 w-80 h-80 bg-scape-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Institutional Badges -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-6">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-teal-300 border border-white/15">
+          <span class="w-2 h-2 rounded-full bg-scape-green"></span>
+          EU STEP &amp; European Chips Act Aligned
+        </span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-300 border border-white/10">
+          Universidade de Aveiro · i3N
+        </span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-300 border border-white/10">
+          Centro 2030 | Portugal 2030
+        </span>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-8">
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] text-white">
+            Semiconductors, Characterization, Analysis, Processing &amp; Engineering
+          </h1>
+          <p class="mt-5 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-3xl">
+            Bridging lab-to-fab innovation in Portugal's Centro Region. SCAPE is a Strategic Supply Chain Facility providing state-of-the-art multimodal characterization, advanced semiconductor materials, and industrial co-creation.
+          </p>
+
+          <!-- Key Metrics Strip -->
+          <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl">
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+              <div class="text-2xl font-display font-extrabold text-scape-yellow">50+ Yrs</div>
+              <div class="text-xs text-slate-300 mt-0.5">UA Semiconductor Heritage</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+              <div class="text-2xl font-display font-extrabold text-teal-300">4 Core</div>
+              <div class="text-xs text-slate-300 mt-0.5">Unique National Systems</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+              <div class="text-2xl font-display font-extrabold text-orange-300">TRL 3→7+</div>
+              <div class="text-xs text-slate-300 mt-0.5">Lab-to-Fab Acceleration</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+              <div class="text-2xl font-display font-extrabold text-pink-300">ISO 6 &amp; 7</div>
+              <div class="text-xs text-slate-300 mt-0.5">Cleanroom Ecosystem</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Card: Logo & Core Mandate -->
+        <div class="lg:col-span-4">
+          <div class="bg-white rounded-2xl p-6 sm:p-7 text-slate-900 shadow-2xl border border-slate-200/60">
+            <div class="flex justify-center py-3">
+              <svg class="h-20 w-auto" viewBox="0 0 265 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <polygon points="36,8 17,40 55,40" fill="#079A5A" />
+                <polygon points="38,8 76,8 57,40" fill="#099FA2" />
+                <polygon points="78,8 59,40 97,40" fill="#4757A2" />
+                <polygon points="17,42 55,42 36,74" fill="#D9DB26" />
+                <polygon points="57,42 38,74 76,74" fill="#F48A17" />
+                <polygon points="0,76 36,76 18,107" fill="#9F66A9" />
+                <polygon points="38,76 20,107 56,107" fill="#C81E81" />
+                <polygon points="40,76 76,76 58,107" fill="#E02424" />
+                <text x="90" y="106" fill="#18181B" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="44" letter-spacing="2.5">SCAPE</text>
+              </svg>
+            </div>
+            <div class="border-t border-slate-100 pt-4 mt-2 space-y-2.5 text-sm">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Host Institution</span>
+                <span class="font-semibold text-slate-900">Universidade de Aveiro</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Origin Unit</span>
+                <span class="font-semibold text-slate-900">i3N / UA</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Location</span>
+                <span class="font-semibold text-slate-900">Campus do Crasto, Aveiro</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Framework</span>
+                <span class="font-semibold text-scape-indigo">STEP · Centro2030</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Structured 6-Pillar Banner Directory -->
+      <div class="mt-12 pt-8 border-t border-white/10">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4">Explore SCAPE Architecture</div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <a href="#about" class="group bg-white/5 hover:bg-white/12 border border-white/10 hover:border-scape-green rounded-xl p-3.5 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-scape-green"></span>
+              <span class="text-xs text-slate-400 group-hover:text-white transition">01 →</span>
+            </div>
+            <div class="font-display font-bold text-white text-sm">About</div>
+            <div class="text-xs text-slate-400 mt-0.5 line-clamp-1">Vision, STEP &amp; Mission</div>
+          </a>
+
+          <a href="#services" class="group bg-white/5 hover:bg-white/12 border border-white/10 hover:border-scape-teal rounded-xl p-3.5 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-scape-teal"></span>
+              <span class="text-xs text-slate-400 group-hover:text-white transition">02 →</span>
+            </div>
+            <div class="font-display font-bold text-white text-sm">Services</div>
+            <div class="text-xs text-slate-400 mt-0.5 line-clamp-1">9 Industrial Solutions</div>
+          </a>
+
+          <a href="#organization" class="group bg-white/5 hover:bg-white/12 border border-white/10 hover:border-scape-indigo rounded-xl p-3.5 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-scape-indigo"></span>
+              <span class="text-xs text-slate-400 group-hover:text-white transition">03 →</span>
+            </div>
+            <div class="font-display font-bold text-white text-sm">Organization</div>
+            <div class="text-xs text-slate-400 mt-0.5 line-clamp-1">Governance &amp; Units</div>
+          </a>
+
+          <a href="#research" class="group bg-white/5 hover:bg-white/12 border border-white/10 hover:border-scape-orange rounded-xl p-3.5 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-scape-orange"></span>
+              <span class="text-xs text-slate-400 group-hover:text-white transition">04 →</span>
+            </div>
+            <div class="font-display font-bold text-white text-sm">Research</div>
+            <div class="text-xs text-slate-400 mt-0.5 line-clamp-1">Materials &amp; Photonics</div>
+          </a>
+
+          <a href="#infrastructures" class="group bg-white/5 hover:bg-white/12 border border-white/10 hover:border-scape-magenta rounded-xl p-3.5 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-scape-magenta"></span>
+              <span class="text-xs text-slate-400 group-hover:text-white transition">05 →</span>
+            </div>
+            <div class="font-display font-bold text-white text-sm">Infrastructures</div>
+            <div class="text-xs text-slate-400 mt-0.5 line-clamp-1">FIB-SEM, SAM, 3D-RI, MLP</div>
+          </a>
+
+          <a href="#network" class="group bg-white/5 hover:bg-white/12 border border-white/10 hover:border-scape-red rounded-xl p-3.5 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-scape-red"></span>
+              <span class="text-xs text-slate-400 group-hover:text-white transition">06 →</span>
+            </div>
+            <div class="font-display font-bold text-white text-sm">Network</div>
+            <div class="text-xs text-slate-400 mt-0.5 line-clamp-1">Industry &amp; EU Ecosystem</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. ABOUT SECTION -->
+  <section id="about" class="py-20 bg-white border-b border-slate-200/80 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-scape-green">
+          <span class="w-2 h-2 rounded-full bg-scape-green"></span>
+          01 · About SCAPE
+        </span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+          Closing the Industrialization Gap in Critical Semiconductor Technologies
+        </h2>
+        <p class="mt-4 text-slate-600 text-lg leading-relaxed">
+          Born out of the <strong>Institute for Nanostructures, Nanomodelling and Nanofabrication (i3N/UA)</strong> at the <strong>Universidade de Aveiro</strong>, SCAPE builds on 50 years of semiconductor leadership to position Portugal's Centro Region as a premier European reference hub.
+        </p>
+      </div>
+
+      <div class="mt-12 grid lg:grid-cols-3 gap-8">
+        <!-- Mission & Vision -->
+        <div class="lg:col-span-2 bg-slate-50 rounded-2xl p-7 sm:p-8 border border-slate-200/80 space-y-5">
+          <h3 class="font-display text-xl font-bold text-slate-900">Strategic Mandate &amp; European Sovereignty</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Aligned with the <strong>Strategic Technologies for Europe Platform (STEP)</strong>, the <strong>European Chips Act</strong>, and the <strong>Regional Strategy for Semiconductors and Microelectronics (CCDRC)</strong>, SCAPE acts as an open science-to-industry interface. It eliminates critical bottlenecks by giving SMEs, startups, and industrial leaders direct local access to multimodal nanoscale characterization and prototyping—reducing outsourcing delays, protecting intellectual property, and accelerating time-to-market.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="bg-white p-4 rounded-xl border border-slate-200/70">
+              <div class="text-xs font-bold uppercase tracking-wider text-scape-teal mb-1">Core Line 1 (L1)</div>
+              <div class="font-semibold text-slate-900">Advanced Semiconductor Materials</div>
+              <p class="text-sm text-slate-600 mt-1">Materials for microelectronics, photonics, and optoelectronics (WBG, PIC substrates, 2D &amp; hybrid materials).</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200/70">
+              <div class="text-xs font-bold uppercase tracking-wider text-scape-indigo mb-1">Core Line 2 (L2)</div>
+              <div class="font-semibold text-slate-900">Sensors &amp; Electronic/Optoelectronic Devices</div>
+              <p class="text-sm text-slate-600 mt-1">Design, prototyping, heterogeneous integration, failure analysis, and industrial qualification of devices.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Long-Term Strategic Pillars -->
+        <div class="bg-scape-dark text-white rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-5">Long-Term Vision</h3>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-5 h-5 rounded-md bg-scape-green/20 text-scape-green flex items-center justify-center text-xs font-bold shrink-0">I</span>
+                <div>
+                  <div class="font-semibold text-sm text-white">Industrial Competitiveness</div>
+                  <p class="text-xs text-slate-300 mt-0.5">Democratizing access to world-class characterization and reducing R&amp;D failure costs.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-5 h-5 rounded-md bg-scape-teal/20 text-teal-300 flex items-center justify-center text-xs font-bold shrink-0">II</span>
+                <div>
+                  <div class="font-semibold text-sm text-white">Multi-Scale Integration</div>
+                  <p class="text-xs text-slate-300 mt-0.5">Connecting regional capabilities with national and European semiconductor value chains.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-5 h-5 rounded-md bg-scape-orange/20 text-orange-300 flex items-center justify-center text-xs font-bold shrink-0">III</span>
+                <div>
+                  <div class="font-semibold text-sm text-white">Strategic Partnerships</div>
+                  <p class="text-xs text-slate-300 mt-0.5">Fostering co-promotion R&amp;D, pilot lines, and FOAK technology maturation.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-5 h-5 rounded-md bg-scape-magenta/20 text-pink-300 flex items-center justify-center text-xs font-bold shrink-0">IV</span>
+                <div>
+                  <div class="font-semibold text-sm text-white">Talent &amp; High-Skilled Jobs</div>
+                  <p class="text-xs text-slate-300 mt-0.5">Training and retaining specialized researchers, engineers, and technicians.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-slate-400">
+            Operation Code: <span class="text-slate-200 font-mono">Centro2030-2026-5</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. SERVICES SECTION -->
+  <section id="services" class="py-20 bg-slate-50 border-b border-slate-200/80 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-scape-teal">
+            <span class="w-2 h-2 rounded-full bg-scape-teal"></span>
+            02 · Specialized Industrial Services
+          </span>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+            End-to-End Technological Services for Industry
+          </h2>
+          <p class="mt-3 text-slate-600 text-lg">
+            Nine integrated service portfolios designed to solve concrete industrial challenges—from non-destructive wafer inspection to device prototyping and IP valorization.
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="service-filters">
+          <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-semibold bg-scape-dark text-white transition">All (9)</button>
+          <button data-filter="characterization" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">Characterization &amp; QA</button>
+          <button data-filter="development" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">Materials &amp; Prototyping</button>
+          <button data-filter="emerging" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">Emerging &amp; Advisory</button>
+        </div>
+      </div>
+
+      <!-- 9 Services Grid -->
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition" data-category="characterization">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-teal-50 text-scape-teal">Service 01</span>
+            <span class="text-xs font-medium text-slate-400">6", 8" &amp; 12" Wafers</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Advanced Materials &amp; Device Characterization</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Multiscale, multimodal 3D correlation of morphological, structural, chemical, electrical, and optical properties using FIB-SEM/CL, SAM, MLP, and HoloView 3D-RI.
+          </p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition" data-category="development">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-50 text-scape-indigo">Service 02</span>
+            <span class="text-xs font-medium text-slate-400">WBG &amp; PICs</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Semiconductor Materials Development &amp; Optimization</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Co-development, growth, deposition, doping, and qualification of 3D and low-dimensional materials (SiC, GaN, Ga2O3, LN, BaTiO3, Si3N4, graphene) plus predictive simulation.
+          </p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition" data-category="development">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-orange-50 text-scape-orange">Service 03</span>
+            <span class="text-xs font-medium text-slate-400">Lab-to-Fab</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Device &amp; Prototype Development and Validation</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Micro/nanostructuring, heterogeneous integration, and functional validation under real operational stress for electronic, optoelectronic, and photonic prototypes.
+          </p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition" data-category="development">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-50 text-scape-green">Service 04</span>
+            <span class="text-xs font-medium text-slate-400">Industrial IoT</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Advanced Sensing &amp; Industrial Devices</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Optical and electro-optical sensor engineering for air/water quality monitoring, structural integrity, industrial process control, and battery diagnostics.
+          </p>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition" data-category="emerging">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-purple-50 text-scape-purple">Service 05</span>
+            <span class="text-xs font-medium text-slate-400">Next-Gen</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Emerging &amp; Quantum Technologies</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Engineering atomic defects, manipulating quantum states, and characterizing materials and devices for quantum sensing and quantum computing applications.
+          </p>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition" data-category="emerging">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-pink-50 text-scape-magenta">Service 06</span>
+            <span class="text-xs font-medium text-slate-400">MedTech</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Instrumentation, Imaging &amp; Biomedical Applications</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Biophotonic detectors, high-sensitivity imaging systems, and miniaturized medical diagnostic devices for healthcare and biotechnology companies.
+          </p>
+        </div>
+
+        <!-- Service 7 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition" data-category="characterization">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-red-50 text-scape-red">Service 07</span>
+            <span class="text-xs font-medium text-slate-400">Zero-Defect</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Cross-Sector Failure Analysis &amp; Quality Control</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Root-cause diagnostics of delaminations, voids, cracks, solder joints, and wire-bonds across microelectronics, automotive, aerospace, molds, and coatings.
+          </p>
+        </div>
+
+        <!-- Service 8 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition" data-category="characterization">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-lime-50 text-lime-700">Service 08</span>
+            <span class="text-xs font-medium text-slate-400">Green Tech</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Sustainability &amp; Circular Economy</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Characterization of recycled materials, resource-efficient fabrication workflows, and value-chain optimization to meet European environmental standards.
+          </p>
+        </div>
+
+        <!-- Service 9 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition" data-category="emerging">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 text-slate-700">Service 09</span>
+            <span class="text-xs font-medium text-slate-400">IP &amp; Startups</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Technology Transfer, Consulting &amp; Innovation</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Technical roadmapping, joint R&amp;D consortia formation, intellectual property protection, and spin-off incubation integrated with UA's innovation ecosystem.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. ORGANIZATION SECTION -->
+  <section id="organization" class="py-20 bg-white border-b border-slate-200/80 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-scape-indigo">
+          <span class="w-2 h-2 rounded-full bg-scape-indigo"></span>
+          03 · Organization &amp; Governance
+        </span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+          Integrated Operational &amp; Institutional Structure
+        </h2>
+        <p class="mt-4 text-slate-600 text-lg leading-relaxed">
+          Located at the <strong>Campus do Crasto (Universidade de Aveiro)</strong>, SCAPE is purpose-built as a collaborative interface facility uniting specialized laboratories, industrial co-creation zones, and structured governance.
+        </p>
+      </div>
+
+      <!-- Governance & Spatial Architecture -->
+      <div class="mt-12 grid lg:grid-cols-12 gap-8">
+        <!-- Left: Governance & Team -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-scape-indigo mb-1">Institutional Governance</div>
+            <h3 class="font-display text-lg font-bold text-slate-900">Installation &amp; Management Commission</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Oversees technical specifications, equipment commissioning, operational protocols, preventive maintenance, and open-access scheduling for regional, national, and international companies.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-scape-teal mb-1">Industry Alignment</div>
+            <h3 class="font-display text-lg font-bold text-slate-900">External Advisory Board</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Composed of industrial leaders and sector stakeholders who guide SCAPE's technological roadmap to ensure direct responsiveness to market and manufacturing needs.
+            </p>
+          </div>
+
+          <div class="bg-indigo-950 text-white rounded-2xl p-6">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">Human Capital</div>
+            <h3 class="font-display text-lg font-bold">25+ Core Researchers &amp; Dedicated Specialists</h3>
+            <p class="mt-2 text-sm text-indigo-100/85 leading-relaxed">
+              Led by 4 principal research line leaders alongside newly recruited senior engineers and microscopy/photonics specialists operating the facility full-time.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Functional Units & Facility Zones -->
+        <div class="lg:col-span-7 bg-slate-50 rounded-2xl p-7 sm:p-8 border border-slate-200/80">
+          <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Functional Platforms &amp; Facility Layout</h3>
+          <p class="text-sm text-slate-600 mb-6">
+            The dedicated SCAPE building enforces strict vibration, temperature, and contamination control while organizing workflows across four interconnected functional units:
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-white p-5 rounded-xl border border-slate-200/80">
+              <div class="w-8 h-8 rounded-lg bg-teal-50 text-scape-teal font-bold flex items-center justify-center text-sm mb-3">01</div>
+              <h4 class="font-display font-bold text-slate-900">Advanced Characterization Unit</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Vibration-isolated clean bays housing FIB-SEM/CL, SAM, HoloView 3D-RI, and MLP for correlated nanoscale diagnostics.
+              </p>
+            </div>
+
+            <div class="bg-white p-5 rounded-xl border border-slate-200/80">
+              <div class="w-8 h-8 rounded-lg bg-indigo-50 text-scape-indigo font-bold flex items-center justify-center text-sm mb-3">02</div>
+              <h4 class="font-display font-bold text-slate-900">Materials Processing &amp; Devices</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Experimental development spaces seamlessly linked to UA's ISO 6/7 cleanrooms, MOCVD, PVD, ALD, and laser processing suites.
+              </p>
+            </div>
+
+            <div class="bg-white p-5 rounded-xl border border-slate-200/80">
+              <div class="w-8 h-8 rounded-lg bg-orange-50 text-scape-orange font-bold flex items-center justify-center text-sm mb-3">03</div>
+              <h4 class="font-display font-bold text-slate-900">Modeling &amp; Simulation Unit</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Multiphysics device modeling and digital validation to de-risk prototyping before physical wafer fabrication.
+              </p>
+            </div>
+
+            <div class="bg-white p-5 rounded-xl border border-slate-200/80">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-scape-green font-bold flex items-center justify-center text-sm mb-3">04</div>
+              <h4 class="font-display font-bold text-slate-900">Industrial Co-Creation Zones</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Dedicated workspaces for joint UA–industry teams executing co-promoted R&amp;D projects, plus external user reception and training rooms.
+              </p>
+            </div>
+          </div>
+
+          <!-- Phased Rollout -->
+          <div class="mt-6 pt-6 border-t border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Implementation Roadmap</div>
+            <div class="grid grid-cols-3 gap-3 text-xs">
+              <div class="bg-white p-3 rounded-lg border border-slate-200/70">
+                <span class="font-bold text-scape-indigo block">Phase 1</span>
+                <span class="text-slate-600">Needs mapping &amp; equipment commissioning</span>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-slate-200/70">
+                <span class="font-bold text-scape-teal block">Phase 2</span>
+                <span class="text-slate-600">Pilot lines &amp; industrial service validation</span>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-slate-200/70">
+                <span class="font-bold text-scape-green block">Phase 3</span>
+                <span class="text-slate-600">European value-chain scale-up &amp; FOAK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. RESEARCH SECTION -->
+  <section id="research" class="py-20 bg-slate-50 border-b border-slate-200/80 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-scape-orange">
+          <span class="w-2 h-2 rounded-full bg-scape-orange"></span>
+          04 · Research &amp; Technological Domains
+        </span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+          From Fundamental Materials Science to Integrated Chips
+        </h2>
+        <p class="mt-4 text-slate-600 text-lg leading-relaxed">
+          Backed by ~1,000 scientific publications over the last 5 years at i3N/UA and Portugal's top patent filing record, SCAPE advances critical STEP technology domains across the semiconductor value chain.
+        </p>
+      </div>
+
+      <!-- 6 Research Pillars -->
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border-t-4 border-scape-green shadow-sm">
+          <h3 class="font-display font-bold text-lg text-slate-900">Wide-Bandgap (WBG) &amp; Advanced Semiconductors</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Growth, doping, and defect engineering in <strong>SiC, GaN, Ga<sub>2</sub>O<sub>3</sub>, AlN, diamond, Si, and SiGe</strong> for high-efficiency power electronics, e-mobility, and harsh environments.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border-t-4 border-scape-teal shadow-sm">
+          <h3 class="font-display font-bold text-lg text-slate-900">Integrated Photonics &amp; Optoelectronics</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Low-loss Photonic Integrated Circuits (PICs), waveguides, micro-LEDs, lasers, and nonlinear platforms (<strong>LiNbO<sub>3</sub>, BaTiO<sub>3</sub>, Si<sub>3</sub>N<sub>4</sub>, InP, GaAs</strong>) across UV/Vis/NIR.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border-t-4 border-scape-indigo shadow-sm">
+          <h3 class="font-display font-bold text-lg text-slate-900">3D &amp; Heterogeneous Packaging</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Multi-chip stacking, hybrid bonding, thermal-expansion reliability, and high-density interconnect inspection for next-generation System-on-Chip (SoC) architectures.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border-t-4 border-scape-orange shadow-sm">
+          <h3 class="font-display font-bold text-lg text-slate-900">Smart Sensors &amp; Biophotonics</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Miniaturized optical, acoustic, and electronic sensors for environmental monitoring, industrial automation, space systems, and medical diagnostics.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border-t-4 border-scape-purple shadow-sm">
+          <h3 class="font-display font-bold text-lg text-slate-900">Quantum Materials &amp; Technologies</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Controlled atomic-scale defects in wide-bandgap hosts and photonic structures enabling solid-state quantum emitters, quantum sensing, and secure communications.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border-t-4 border-scape-red shadow-sm">
+          <h3 class="font-display font-bold text-lg text-slate-900">2D Materials &amp; Smart Ceramics</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Graphene, plasmonic nanostructures, and functional oxide heterostructures engineered for reconfigurable electronics and energy conversion.
+          </p>
+        </div>
+      </div>
+
+      <!-- Training & Capacity Building Banner -->
+      <div class="mt-10 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-scape-indigo">Education &amp; Talent Pipeline</span>
+          <h3 class="font-display text-xl font-bold text-slate-900 mt-1">SCAPE Summer/Winter Schools &amp; Industrial Microcredentials</h3>
+          <p class="text-sm text-slate-600 mt-1.5 max-w-3xl">
+            Directly linked to UA's degrees in <em>Semiconductor Devices Engineering</em>, <em>Physical Engineering</em>, and <em>Electronic Engineering</em>, offering hands-on cleanroom and characterization training to upskill engineers and researchers.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">60+ Target Publications</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700">INPI / EPO Patents</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. INFRASTRUCTURES SECTION -->
+  <section id="infrastructures" class="py-20 bg-scape-dark text-white border-b border-white/10 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-pink-400">
+          <span class="w-2 h-2 rounded-full bg-scape-magenta"></span>
+          05 · Infrastructures &amp; Flagship Equipment
+        </span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-white">
+          State-of-the-Art Multimodal Characterization Suite
+        </h2>
+        <p class="mt-4 text-slate-300 text-lg leading-relaxed">
+          SCAPE introduces four flagship systems—unique in the Centro Region and Portugal—housed in a purpose-built low-vibration facility and integrated with UA's existing ISO 6/7 cleanrooms.
+        </p>
+      </div>
+
+      <!-- 4 Flagship Equipment Cards -->
+      <div class="mt-12 grid md:grid-cols-2 gap-6">
+        <!-- Equipment 1: FIB-SEM/CL -->
+        <div class="bg-scape-slate/90 border border-white/10 rounded-2xl p-7 hover:border-scape-teal/60 transition">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-scape-teal/20 text-teal-300 border border-scape-teal/30">Flagship System 01</span>
+            <span class="text-xs font-mono text-slate-400">6" · 8" · 12" Wafers</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white">FIB-SEM / CL</h3>
+          <div class="text-sm font-medium text-teal-300 mt-0.5">Plasma Focused Ion Beam – Scanning Electron Microscope with Cathodoluminescence &amp; Electrical Nanoprobing</div>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+            Combines ultra-high-resolution SEM with plasma FIB milling/deposition and <em>in-situ</em> electrical and optical nanoprobing. Enables 3D tomography, cross-sectioning, low-loss photonic waveguide facet preparation, and root-cause failure analysis at the nanoscale.
+          </p>
+          <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+            <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-slate-300">3D Tomography</span>
+            <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-slate-300">In-situ Nanoprobing</span>
+            <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-slate-300">Micro/Nano Prototyping</span>
+          </div>
+        </div>
+
+        <!-- Equipment 2: SAM -->
+        <div class="bg-scape-slate/90 border border-white/10 rounded-2xl p-7 hover:border-scape-indigo/60 transition">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-scape-indigo/25 text-indigo-300 border border-scape-indigo/40">Flagship System 02</span>
+            <span class="text-xs font-mono text-slate-400">Non-Destructive</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white">SAM</h3>
+          <div class="text-sm font-medium text-indigo-300 mt-0.5">Scanning Acoustic Microscopy</div>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+            High-spatial-resolution acoustic imaging for non-destructive internal inspection of multilayer structures, 3D heterogeneous packaging, PCBs, and bonded wafers—detecting delaminations, voids, micro-cracks, and solder defects.
+          </p>
+          <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+            <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-slate-300">3D Packaging QA</span>
+            <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-slate-300">Void &amp; Crack Detection</span>
+            <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-slate-300">Hybrid Bonding</span>
+          </div>
+        </div>
+
+        <!-- Equipment 3: HoloView 3D-RI -->
+        <div class="bg-scape-slate/90 border border-white/10 rounded-2xl p-7 hover:border-scape-orange/60 transition">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-scape-orange/20 text-orange-300 border border-scape-orange/30">Flagship System 03</span>
+            <span class="text-xs font-mono text-slate-400">In-Situ 3D Optical</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white">HoloView 3D-RI</h3>
+          <div class="text-sm font-medium text-orange-300 mt-0.5">3D In-Situ Refractive Index Characterization System</div>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+            Non-invasive volumetric reconstruction of 3D refractive index distribution and internal morphology in photonic integrated circuits, waveguides, optical fibers, biosensors, and transparent optical components without sample preparation.
+          </p>
+          <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+            <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-slate-300">PIC Waveguide Profiling</span>
+            <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-slate-300">Real-Time Process Control</span>
+            <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-slate-300">Biophotonics</span>
+          </div>
+        </div>
+
+        <!-- Equipment 4: MLP -->
+        <div class="bg-scape-slate/90 border border-white/10 rounded-2xl p-7 hover:border-scape-magenta/60 transition">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-scape-magenta/20 text-pink-300 border border-scape-magenta/30">Flagship System 04</span>
+            <span class="text-xs font-mono text-slate-400">Multispectral</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white">MLP</h3>
+          <div class="text-sm font-medium text-pink-300 mt-0.5">Multimodal / Multispectral Luminescence Platform</div>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+            High-sensitivity, spatially resolved optical and spectroscopic mapping across multiple wavelengths to evaluate luminescence efficiency, crystalline defects, internal strain, and wafer uniformity in LEDs, lasers, and sensors.
+          </p>
+          <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+            <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-slate-300">Wafer Mapping</span>
+            <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-slate-300">Defect &amp; Strain Analysis</span>
+            <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-slate-300">Optoelectronic Validation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complementary Installed Infrastructure at UA -->
+      <div class="mt-8 bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h4 class="font-display font-bold text-white text-base">Synergy with Existing Universidade de Aveiro Cleanroom &amp; Fab Assets</h4>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Non-destructive screening (SAM, MLP, HoloView 3D-RI) feeds directly into targeted nanoscale intervention (FIB-SEM/CL) and UA's installed fabrication &amp; analytical base:
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-medium text-teal-200">2 Cleanrooms (ISO 6 &amp; ISO 7)</span>
+            <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-medium text-slate-200">MOCVD · PVD · ALD · Sputtering</span>
+            <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-medium text-slate-200">SEM/TEM · XRD · XPS · Micro-CT</span>
+            <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-medium text-slate-200">Laser Processing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. NETWORK SECTION -->
+  <section id="network" class="py-20 bg-white scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-scape-red">
+          <span class="w-2 h-2 rounded-full bg-scape-red"></span>
+          06 · Ecosystem &amp; Network
+        </span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+          Connecting Regional Industry with European Semiconductor Value Chains
+        </h2>
+        <p class="mt-4 text-slate-600 text-lg leading-relaxed">
+          SCAPE anchors the <strong>Regional Semiconductor Hub</strong> one-stop-shop digital platform—linking R&amp;D units, industrial leaders, SMEs, and European initiatives.
+        </p>
+      </div>
+
+      <div class="mt-12 grid lg:grid-cols-3 gap-8">
+        <!-- Academic & Institutional Ecosystem -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-scape-indigo mb-2">Scientific &amp; Policy Core</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-3">UA Research Units &amp; Strategic Bodies</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-scape-indigo"></span><strong>i3N/UA</strong> – Institute of Nanostructures, Nanomodelling &amp; Nanofabrication</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-scape-indigo"></span><strong>CICECO</strong> – Aveiro Institute of Materials</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-scape-indigo"></span><strong>IEETA</strong> – Institute of Electronics &amp; Informatics Engineering</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-scape-indigo"></span><strong>POEMS</strong> – Portuguese Competence Center in Semiconductors</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-scape-indigo"></span><strong>CCDRC / Centro 2030</strong> – Regional RIS3 &amp; STEP Alignment</li>
+          </ul>
+        </div>
+
+        <!-- Industrial Ecosystem -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-scape-teal mb-2">Industrial Value Chain</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Regional &amp; National Industry Interface</h3>
+          <p class="text-xs text-slate-500 mb-3">Supporting companies across microelectronics, photonics, aerospace, automotive, telecom, and precision tooling:</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">PICAdvanced</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Amkor</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Bosch</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">AMS-OSRAM</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Altice Labs</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Tekever</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Fibersensing</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">HFA</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Fagor Electrónica</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">PETSys</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Simoldes</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Ibermoldes</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">MOLDIT</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Aspöck</span>
+          </div>
+        </div>
+
+        <!-- International Collaborations -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-scape-orange mb-2">Global Footprint</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-3">International Semiconductor Partners &amp; EU Networks</h3>
+          <p class="text-xs text-slate-500 mb-3">Built on active collaborations with global semiconductor leaders and European platforms:</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-semibold text-slate-800">SEMI Europe</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-semibold text-slate-800">Intel</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-semibold text-slate-800">STMicroelectronics</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-semibold text-slate-800">AIXTRON</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-semibold text-slate-800">Thales</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-semibold text-slate-800">NOVASiC</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-semibold text-slate-800">Nanovation</span>
+            <span class="px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-semibold text-slate-800">Akash Systems</span>
+          </div>
+          <div class="text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-200/70">
+            <strong>One-Stop-Shop Digital Platform:</strong> Real-time mapping of regional equipment, labs, innovation vouchers, and consortium matchmaking for Horizon Europe &amp; Chips JU calls.
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact / Inquiry Callout -->
+      <div id="contact" class="mt-14 rounded-3xl bg-gradient-to-r from-scape-dark via-scape-slate to-scape-indigo p-8 sm:p-10 text-white shadow-xl">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold">Engage with the SCAPE Hub</h3>
+            <p class="mt-2 text-slate-200 text-sm sm:text-base leading-relaxed">
+              Looking for failure analysis, wafer characterization, device prototyping, or R&amp;D co-promotion in semiconductors and photonics? Connect with our team at Universidade de Aveiro.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-6 text-sm text-slate-300">
+              <div>
+                <span class="block text-xs uppercase tracking-wider text-slate-400">Location</span>
+                Campus Universitário de Santiago / Crasto, 3810-193 Aveiro, Portugal
+              </div>
+              <div>
+                <span class="block text-xs uppercase tracking-wider text-slate-400">Host Unit</span>
+                i3N – Universidade de Aveiro
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+            <form onsubmit="event.preventDefault(); this.reset(); document.getElementById('form-feedback').classList.remove('hidden');" class="space-y-3">
+              <div>
+                <label class="sr-only" for="org-name">Organization / Company</label>
+                <input id="org-name" type="text" required placeholder="Organization / Company Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 text-slate-900 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-scape-teal" />
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <input type="email" required placeholder="Work Email" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 text-slate-900 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-scape-teal" />
+                <select class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 text-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-scape-teal">
+                  <option>Characterization Services</option>
+                  <option>R&amp;D Co-Creation</option>
+                  <option>Prototyping &amp; Testing</option>
+                  <option>Network &amp; Training</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-scape-teal hover:bg-scape-green text-white font-semibold text-sm transition shadow">
+                Request Technical Consultation
+              </button>
+              <p id="form-feedback" class="hidden text-xs text-teal-200 text-center pt-1">
+                Thank you. Your inquiry template has been registered for the SCAPE interface team.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Institutional & Co-Funding Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-800/80">
+        <div class="flex items-center gap-4">
+          <svg class="h-10 w-auto" viewBox="0 0 265 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SCAPE Logo Footer">
+            <polygon points="36,8 17,40 55,40" fill="#079A5A" />
+            <polygon points="38,8 76,8 57,40" fill="#099FA2" />
+            <polygon points="78,8 59,40 97,40" fill="#4757A2" />
+            <polygon points="17,42 55,42 36,74" fill="#D9DB26" />
+            <polygon points="57,42 38,74 76,74" fill="#F48A17" />
+            <polygon points="0,76 36,76 18,107" fill="#9F66A9" />
+            <polygon points="38,76 20,107 56,107" fill="#C81E81" />
+            <polygon points="40,76 76,76 58,107" fill="#E02424" />
+            <text x="90" y="106" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="44" letter-spacing="2.5">SCAPE</text>
+          </svg>
+          <div class="text-xs text-slate-400 max-w-xs">
+            Semiconductors, Characterization, Analysis, Processing and Engineering Hub · Universidade de Aveiro
+          </div>
+        </div>
+
+        <!-- Quick Footer Links -->
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-slate-300">
+          <a href="#about" class="hover:text-white transition">About</a>
+          <a href="#services" class="hover:text-white transition">Services</a>
+          <a href="#organization" class="hover:text-white transition">Organization</a>
+          <a href="#research" class="hover:text-white transition">Research</a>
+          <a href="#infrastructures" class="hover:text-white transition">Infrastructures</a>
+          <a href="#network" class="hover:text-white transition">Network</a>
+        </div>
+      </div>
+
+      <!-- EU / Portugal 2030 / Centro 2030 Funding Strip -->
+      <div class="pt-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-xs">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-3 py-1.5 rounded bg-slate-900 border border-slate-800 text-slate-200 font-semibold">CENTRO 2030</span>
+          <span class="px-3 py-1.5 rounded bg-slate-900 border border-slate-800 text-slate-200 font-semibold">PORTUGAL 2030</span>
+          <span class="px-3 py-1.5 rounded bg-slate-900 border border-slate-800 text-blue-300 font-semibold">Co-funded by the European Union (STEP)</span>
+          <span class="px-3 py-1.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Universidade de Aveiro · i3N</span>
+        </div>
+        <div class="text-slate-500">
+          Operation: Centro2030-2026-5 · Apoio a Infraestruturas de Base Tecnológica – Regulamento STEP
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts for Mobile Menu & Service Filtering -->
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Services Category Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-scape-dark', 'text-white');
+          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        });
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        btn.classList.add('bg-scape-dark', 'text-white');
+
+        serviceCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
 
