@@ -37,26 +37,20 @@
   </script>
   <style>
     .bg-grid-pattern {
-      background-image: radial-gradient(rgba(71, 87, 162, 0.14) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(71, 87, 162, 0.12) 1px, transparent 1px);
       background-size: 24px 24px;
     }
     .glass-nav {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-    }
-    .gradient-bar {
-      background: linear-gradient(90deg, #079A5A 0%, #099FA2 16%, #4757A2 32%, #D9DB26 48%, #F48A17 64%, #9F66A9 78%, #C81E81 90%, #E02424 100%);
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-scape-teal selection:text-white">
 
-  <!-- Top Spectrum Accent Bar -->
-  <div class="h-1.5 w-full gradient-bar fixed top-0 left-0 z-50"></div>
-
   <!-- Main Header & Navigation -->
-  <header class="glass-nav border-b border-slate-200/80 fixed top-1.5 left-0 right-0 z-40 transition-all">
+  <header class="glass-nav border-b border-slate-200/80 fixed top-0 left-0 right-0 z-40 transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <!-- Brand Logo (SVG recreation of SCAPE geometric logo) -->
@@ -118,54 +112,50 @@
     </div>
   </header>
 
-  <!-- Top Hero Banner -->
-  <section id="top" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 bg-scape-dark text-white overflow-hidden">
-    <!-- Subtle Geometric Glows matching SCAPE Palette -->
-    <div class="absolute -top-24 -left-24 w-96 h-96 bg-scape-teal/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute top-1/3 -right-24 w-96 h-96 bg-scape-indigo/25 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-24 left-1/3 w-80 h-80 bg-scape-orange/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none"></div>
+  <!-- Top Hero Banner (White Background) -->
+  <section id="top" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 bg-white text-slate-900 border-b border-slate-200/80 overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none"></div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Top Institutional Badges -->
       <div class="flex flex-wrap items-center gap-2.5 mb-6">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-teal-300 border border-white/15">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-scape-teal border border-teal-200/80">
           <span class="w-2 h-2 rounded-full bg-scape-green"></span>
           EU STEP &amp; European Chips Act Aligned
         </span>
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-300 border border-white/10">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
           Universidade de Aveiro · i3N
         </span>
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-300 border border-white/10">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
           Centro 2030 | Portugal 2030
         </span>
       </div>
 
       <div class="max-w-4xl">
-        <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.12] text-white">
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.12] text-slate-900">
           Semiconductors, Characterization, Analysis, Processing &amp; Engineering
         </h1>
-        <p class="mt-5 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-3xl">
+        <p class="mt-5 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl">
           Bridging lab-to-fab innovation in Portugal's Centro Region. SCAPE is a Strategic Supply Chain Facility providing state-of-the-art multimodal characterization, advanced semiconductor materials, and industrial co-creation.
         </p>
 
         <!-- Key Metrics Strip -->
         <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl">
-          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
-            <div class="text-2xl font-display font-extrabold text-scape-yellow">50+ Yrs</div>
-            <div class="text-xs text-slate-300 mt-0.5">UA Semiconductor Heritage</div>
+          <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-4">
+            <div class="text-2xl font-display font-extrabold text-scape-green">50+ Yrs</div>
+            <div class="text-xs text-slate-600 mt-0.5">UA Semiconductor Heritage</div>
           </div>
-          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
-            <div class="text-2xl font-display font-extrabold text-teal-300">4 Core</div>
-            <div class="text-xs text-slate-300 mt-0.5">Unique National Systems</div>
+          <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-4">
+            <div class="text-2xl font-display font-extrabold text-scape-teal">4 Core</div>
+            <div class="text-xs text-slate-600 mt-0.5">Unique National Systems</div>
           </div>
-          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
-            <div class="text-2xl font-display font-extrabold text-orange-300">TRL 3→7+</div>
-            <div class="text-xs text-slate-300 mt-0.5">Lab-to-Fab Acceleration</div>
+          <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-4">
+            <div class="text-2xl font-display font-extrabold text-scape-orange">TRL 3→7+</div>
+            <div class="text-xs text-slate-600 mt-0.5">Lab-to-Fab Acceleration</div>
           </div>
-          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
-            <div class="text-2xl font-display font-extrabold text-pink-300">ISO 6 &amp; 7</div>
-            <div class="text-xs text-slate-300 mt-0.5">Cleanroom Ecosystem</div>
+          <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-4">
+            <div class="text-2xl font-display font-extrabold text-scape-magenta">ISO 6 &amp; 7</div>
+            <div class="text-xs text-slate-600 mt-0.5">Cleanroom Ecosystem</div>
           </div>
         </div>
       </div>
@@ -907,3 +897,4 @@
   </script>
 </body>
 </html>
+
